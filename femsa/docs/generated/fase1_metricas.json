@@ -1,0 +1,187 @@
+{
+  "partidas": 200000,
+  "documentos": 84893,
+  "sociedades": 4,
+  "paises": [
+    "Colombia",
+    "Guatemala",
+    "México"
+  ],
+  "cuentas_con_movimiento": 44,
+  "cuentas_catalogo": 1707,
+  "usuarios_con_movimiento": 50,
+  "fecha_contable_min": "2026-01-02",
+  "fecha_contable_max": "2026-09-30",
+  "monto_total_mxn": 5087541200.5,
+  "pruebas_calidad_ok": 36,
+  "pruebas_calidad_total": 36,
+  "documentos_descuadrados": 0,
+  "combinaciones_distintas": 161,
+  "combinaciones_con_10_o_menos_docs": 66,
+  "documentos_en_combinaciones_raras": 246,
+  "monto_en_combinaciones_raras_mxn": 27790761.32,
+  "pct_docs_top10_combinaciones": 63.62,
+  "senales": {
+    "usuario_baja_a_fecha": 26,
+    "usuario_generico": 15,
+    "captura_manual_fin_semana": 394,
+    "creado_post_corte": 204,
+    "fecha_creacion_futura": 10,
+    "rezago_mayor_max": 993,
+    "rezago_extremo": 114,
+    "importe_redondo": 27,
+    "justo_bajo_umbral": 6395
+  },
+  "reglas_literal": {
+    "R1": {
+      "docs_excepcion": 547,
+      "monto_excepcion_mxn": 14964531.11
+    },
+    "R2": {
+      "docs_excepcion": 3194,
+      "monto_excepcion_mxn": 8169249.209999999
+    },
+    "R3": {
+      "docs_excepcion": 596,
+      "monto_excepcion_mxn": 31042350.15
+    },
+    "R4": {
+      "docs_excepcion": 17917,
+      "monto_excepcion_mxn": 1198212988.69
+    },
+    "R5": {
+      "docs_excepcion": 54,
+      "monto_excepcion_mxn": 9542804.61
+    },
+    "R6": {
+      "docs_excepcion": 424,
+      "monto_excepcion_mxn": 101747082.7
+    },
+    "R7": {
+      "docs_excepcion": 12283,
+      "monto_excepcion_mxn": 588586061.42
+    },
+    "R8": {
+      "docs_excepcion": 88,
+      "monto_excepcion_mxn": 12503061.99
+    },
+    "R9": {
+      "docs_excepcion": 10,
+      "monto_excepcion_mxn": 2486247.04
+    }
+  },
+  "reglas_ajustadas": {
+    "R1": {
+      "docs_excepcion": 116,
+      "monto_excepcion_mxn": 10333608.22,
+      "docs_explicados": 431
+    },
+    "R2": {
+      "docs_excepcion": 156,
+      "monto_excepcion_mxn": 5403452.5600000005,
+      "docs_explicados": 3038
+    },
+    "R3": {
+      "docs_excepcion": 135,
+      "monto_excepcion_mxn": 20465617.8,
+      "docs_explicados": 317
+    },
+    "R4": {
+      "docs_excepcion": 58,
+      "monto_excepcion_mxn": 13154994.380000003,
+      "docs_explicados": 0
+    },
+    "R5": {
+      "docs_excepcion": 54,
+      "monto_excepcion_mxn": 9542804.61,
+      "docs_explicados": 0
+    },
+    "R6": {
+      "docs_excepcion": 424,
+      "monto_excepcion_mxn": 101747082.7,
+      "docs_explicados": 0
+    },
+    "R7": {
+      "docs_excepcion": 12283,
+      "monto_excepcion_mxn": 588586061.42,
+      "docs_explicados": 0
+    },
+    "R8": {
+      "docs_excepcion": 88,
+      "monto_excepcion_mxn": 12503061.99,
+      "docs_explicados": 0
+    },
+    "R9": {
+      "docs_excepcion": 10,
+      "monto_excepcion_mxn": 2486247.04,
+      "docs_explicados": 0
+    }
+  },
+  "casos_conocidos": {
+    "FTREJO": {
+      "grupo": "dados",
+      "documentos": 26,
+      "monto_mxn": 2703925.17
+    },
+    "SAP_SOPORTE": {
+      "grupo": "dados",
+      "documentos": 15,
+      "monto_mxn": 1712183.98
+    },
+    "RMORALESC": {
+      "grupo": "dados",
+      "documentos": 52,
+      "monto_mxn": 2534103.45
+    },
+    "CAGUILAR": {
+      "grupo": "descubiertos",
+      "documentos": 20,
+      "monto_mxn": 2904845.15
+    },
+    "GSALINAS": {
+      "grupo": "descubiertos",
+      "documentos": 21,
+      "monto_mxn": 4326970.95
+    },
+    "JQUINTERO": {
+      "grupo": "descubiertos",
+      "documentos": 52,
+      "monto_mxn": 6403721.32
+    },
+    "EVEGA": {
+      "grupo": "descubiertos",
+      "documentos": 16,
+      "monto_mxn": 2913274.58
+    },
+    "KREYES": {
+      "grupo": "descubiertos",
+      "documentos": 10,
+      "monto_mxn": 1545470.97
+    },
+    "SGOMEZ": {
+      "grupo": "descubiertos",
+      "documentos": 5,
+      "monto_mxn": 337907.1
+    },
+    "ARUIZ": {
+      "grupo": "descubiertos",
+      "documentos": 2,
+      "monto_mxn": 375141.76999999996
+    }
+  },
+  "inconsistencias": {
+    "INC-01": 200000,
+    "INC-02": 17112,
+    "INC-03": 132014,
+    "INC-04": 184496,
+    "INC-05": 12121,
+    "INC-06": 41699,
+    "INC-07": 204,
+    "INC-08": 25,
+    "INC-09": 1663,
+    "INC-10": 28,
+    "INC-11": 0,
+    "INC-12": 144,
+    "INC-13": 17859
+  }
+}

@@ -8,3 +8,8 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+*.xlsx
+*.pbix
+.env
+*.db
+node_modules/

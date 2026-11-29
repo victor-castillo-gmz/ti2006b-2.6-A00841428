@@ -1,0 +1,88 @@
+{
+  "grafo": {
+    "nodos": 44,
+    "aristas": 150,
+    "densidad": 0.1586,
+    "componentes": 2,
+    "componente_menor": [
+      "Depreciación acumulada",
+      "Depreciación del ejercicio"
+    ]
+  },
+  "config_comunidades": {
+    "peso": "docs",
+    "resolucion": 1.0
+  },
+  "louvain_vs_leiden": {
+    "ARI": 1.0,
+    "NMI": 1.0000000000000004
+  },
+  "modularidad": 0.5511285103750937,
+  "n_comunidades": 7,
+  "comunidades": {
+    "0": {
+      "nombre": "Ventas y cobranza",
+      "n_cuentas": 8,
+      "documentos": 35698
+    },
+    "1": {
+      "nombre": "Compras y pagos a proveedores",
+      "n_cuentas": 13,
+      "documentos": 37957
+    },
+    "2": {
+      "nombre": "Inventarios y costo de ventas",
+      "n_cuentas": 6,
+      "documentos": 15524
+    },
+    "3": {
+      "nombre": "Provisiones (gastos acumulados y nómina)",
+      "n_cuentas": 11,
+      "documentos": 2131
+    },
+    "4": {
+      "nombre": "Tesorería e intereses",
+      "n_cuentas": 2,
+      "documentos": 1101
+    },
+    "5": {
+      "nombre": "Depreciación del activo fijo",
+      "n_cuentas": 2,
+      "documentos": 108
+    },
+    "6": {
+      "nombre": "Incobrables",
+      "n_cuentas": 2,
+      "documentos": 72
+    }
+  },
+  "aristas_raras": 55,
+  "umbral_arista_rara": 10,
+  "aristas_raras_no_cubiertas_100": 1,
+  "docs_por_n_comunidades": {
+    "1": 77195,
+    "2": 7698
+  },
+  "pct_cruce": {
+    "universo": 9.07,
+    "casos_conocidos": 52.05
+  },
+  "top_distancia_pares": {
+    "FTREJO": 0.769,
+    "CAGUILAR": 0.699,
+    "GSALINAS": 0.575,
+    "RMORALESC": 0.441,
+    "EVEGA": 0.09,
+    "DMORA": 0.084,
+    "KREYES": 0.076,
+    "ARUIZ": 0.074
+  },
+  "combinaciones_exclusivas": 23,
+  "hetero_nodos": {
+    "documento": 84893,
+    "usuario": 50,
+    "cuenta": 44,
+    "sociedad": 4
+  },
+  "hetero_aristas": 369786
+}

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LedgerGraph · Guía definitiva para el equipo</title>
+<style>
+  @page { size: Letter; margin: 18mm 17mm 18mm 17mm; }
+  :root { --azul:#1c5cab; --azul2:#2a78d6; --rojo:#d03b3b; --verde:#0b6e0b; --gris:#52514e; --borde:#e2e1dc; --fondo:#f4f6f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color:#111827; font-size: 10.6pt; line-height: 1.5; margin:0; }
+  h1 { font-size: 21pt; color: var(--azul); margin: 0 0 4mm; page-break-before: always; letter-spacing:-0.3px; }
+  h1 .num { display:inline-block; background: var(--azul); color:white; border-radius:6px; padding:0 9px; margin-right:8px; font-size:15pt; vertical-align: 3px; }
+  h2 { font-size: 13.5pt; margin: 6mm 0 2mm; color:#0f172a; border-bottom: 1.5px solid var(--borde); padding-bottom: 1mm; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; color: var(--azul); }
+  p { margin: 1.5mm 0; }
+  ul, ol { margin: 1.5mm 0 1.5mm 5mm; padding-left: 4mm; }
+  li { margin: 0.6mm 0; }
+  table { width:100%; border-collapse: collapse; margin: 2.5mm 0; font-size: 9.4pt; page-break-inside: avoid; }
+  th { background: var(--fondo); text-align:left; font-weight:600; padding: 1.6mm 2mm; border-bottom: 1.5px solid var(--borde); }
+  td { padding: 1.4mm 2mm; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background:#f1f3f6; padding: 0 3px; border-radius:3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background:#0f172a; color:#e5e7eb; padding: 3mm; border-radius: 6px; white-space: pre-wrap; page-break-inside: avoid; margin: 2mm 0; }
+  .caja { border:1px solid var(--borde); border-left: 4px solid var(--azul2); background:#f8fafc; padding: 2.5mm 4mm; border-radius: 6px; margin: 3mm 0; page-break-inside: avoid; }
+  .analogia { border-left-color: #eda100; background:#fffaf0; }
+  .clave { border-left-color: var(--verde); background:#f3faf3; }
+  .alerta { border-left-color: var(--rojo); background:#fdf4f4; }
+  .caja b.t { display:block; font-size: 9pt; text-transform: uppercase; letter-spacing: .5px; color: var(--gris); margin-bottom: 1mm; }
+  img { max-width: 100%; display:block; margin: 2mm auto; page-break-inside: avoid; border:1px solid var(--borde); border-radius: 4px; }
+  .fig { font-size: 8.6pt; color: var(--gris); text-align:center; margin-bottom: 3mm; }
+  .flujo { display:flex; align-items:center; gap: 2mm; flex-wrap: wrap; margin: 3mm 0; page-break-inside: avoid; }
+  .flujo div.p { border:1.5px solid var(--azul2); border-radius:6px; padding: 1.5mm 3mm; font-size: 9pt; background:#eef4fc; text-align:center; }
+  .flujo span { color: var(--gris); font-weight: 700; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .kpis { display:grid; grid-template-columns: repeat(4,1fr); gap: 3mm; margin: 3mm 0; }
+  .kpi { border:1px solid var(--borde); border-radius:6px; padding: 2.5mm; text-align:center; }
+  .kpi b { display:block; font-size: 16pt; color: var(--azul); }
+  .kpi small { color: var(--gris); font-size: 8.4pt; }
+  .portada { height: 240mm; display:flex; flex-direction:column; justify-content:center; }
+  .portada h1 { page-break-before: avoid; font-size: 34pt; color:#0f172a; }
+  .portada .sub { font-size: 15pt; color: var(--azul); margin-bottom: 8mm; }
+  .portada .meta { color: var(--gris); font-size: 10.5pt; }
+  .indice li { margin: 1mm 0; }
+  .tag { display:inline-block; font-size:8pt; padding: 0 5px; border-radius: 4px; background:#eef4fc; color: var(--azul); font-weight:600; }
+  .ok { color: var(--verde); font-weight: 600; } .no { color: var(--rojo); font-weight:600; }
+  .small { font-size: 9pt; color: var(--gris); }
+</style>
+</head>
+<body>
+
+<!-- ============================== PORTADA ============================== -->
+<section class="portada">
+  <div class="small">Reto FEMSA · Auditoría Interna Financiera · Tec de Monterrey</div>
+  <h1>LedgerGraph</h1>
+  <div class="sub">Guía definitiva para el equipo: todo lo que hay que saber,<br>desde lo básico hasta cómo defenderlo frente a FEMSA</div>
+  <div class="kpis">
+    <div class="kpi"><b>100%</b><small>de los registros revisados (no muestra)</small></div>
+    <div class="kpi"><b>84,893</b><small>documentos · 200,000 partidas</small></div>
+    <div class="kpi"><b>850</b><small>documentos de prioridad alta (1%)</small></div>
+    <div class="kpi"><b>0.36 vs 0.05</b><small>PR-AUC LedgerGraph vs reglas solas</small></div>
+  </div>
+  <p class="meta">Formato de clases: cada tema empieza con la idea básica y una analogía, luego el detalle técnico y al final
+  "lo que tienes que poder decir". Todas las cifras salen del código del repositorio (<span class="mono">docs/generated/*.json</span>).</p>
+  <p class="meta">Datos sintéticos con formato SAP entregados por el COE de FEMSA. Una excepción <b>no es un error</b>: es un caso que Auditoría debe indagar.</p>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<h1>Índice</h1>
+<ol class="indice">
+  <li><b>Clase 1 · El negocio y el problema</b>: FEMSA, KOF, Auditoría Interna, asientos contables, partida doble, devengación.</li>
+  <li><b>Clase 2 · Los datos</b>: el Excel del socio, columnas clave, catálogos, calidad y limpieza.</li>
+  <li><b>Clase 3 · Las reglas del socio</b>: qué son, por qué fallan literales y por qué deben ser variables.</li>
+  <li><b>Clase 4 · Grafos desde cero</b>: nodos, aristas, comunidades, centralidad y qué descubrimos.</li>
+  <li><b>Clase 5 · Detección de anomalías y cómo se evalúa</b>: el benchmark, las métricas, los 13 métodos.</li>
+  <li><b>Clase 6 · LedgerGraph</b>: el score elegido, cómo se lee y sus límites.</li>
+  <li><b>Clase 7 · El modelo dimensional (Kimball)</b>: hechos, dimensiones y grano (Etapa 3).</li>
+  <li><b>Clase 8 · La arquitectura</b>: Python, Supabase, la app, el copiloto y Databricks.</li>
+  <li><b>Clase 9 · Cómo usar la app</b>: pantalla por pantalla.</li>
+  <li><b>Clase 10 · Power BI paso a paso</b>.</li>
+  <li><b>Clase 11 · Resultados, recomendaciones y límites</b>.</li>
+  <li><b>Clase 12 · Cómo presentarlo y defenderlo</b>: guion y preguntas difíciles.</li>
+  <li><b>Clase 13 · Manual práctico</b>: cómo correr todo, mapa del repositorio, qué entregable cubre cada requisito y glosario.</li>
+</ol>
+<div class="caja clave"><b class="t">Cómo estudiar esta guía</b>
+Si solo tienes 20 minutos: Clases 1, 3, 6 y 12. Si vas a presentar: además la 4 y la 11. Si vas a hacer el tablero: la 10.
+Si vas a defender el método ante el COE: la 5 completa.</div>
+
+<!-- ============================== CLASE 1 ============================== -->
+<h1><span class="num">1</span>El negocio y el problema</h1>
+<h2>¿Quién es quién?</h2>
+<table>
+<tr><th>Actor</th><th>Qué es</th><th>Qué le importa</th></tr>
+<tr><td><b>FEMSA</b></td><td>Corporativo con varios negocios (OXXO, salud, Spin y Coca-Cola FEMSA) en 18 países.</td><td>Que los estados financieros sean confiables.</td></tr>
+<tr><td><b>KOF (Coca-Cola FEMSA)</b></td><td>La embotelladora. Es la entidad <b>auditada</b>. Registra su contabilidad en <b>SAP S/4HANA</b>.</td><td>Operar; sus asientos son lo que revisamos.</td></tr>
+<tr><td><b>Auditoría Interna Financiera</b></td><td>Nuestro socio formador (Joyce Hernández, Miguel Rivera, Grisell Cruz, Bárbara Casarín).</td><td>Encontrar asientos que se salen del flujo normal y saber con quién escalar (sociedad y país).</td></tr>
+<tr><td><b>COE de FEMSA</b></td><td>Centro de excelencia técnica (Derek Pacheco).</td><td>Un notebook de Python documentado que corra en Databricks, un diagrama del proceso y poder exportar resultados.</td></tr>
+<tr><td><b>KFS</b></td><td>KOF Financial Services: el área que registra muchos asientos.</td><td>—</td></tr>
+</table>
+
+<h2>¿Qué es un asiento contable?</h2>
+<div class="caja analogia"><b class="t">Analogía</b>
+La contabilidad es como una balanza: todo lo que entra por un lado sale por otro. Cada operación se registra con al
+menos dos movimientos que suman cero. Eso se llama <b>partida doble</b>.</div>
+<p>Un <b>documento</b> (asiento, registro de diario, <i>journal entry</i>) tiene varias <b>partidas</b> (líneas). Cada partida es un
+<b>cargo</b> (S, del alemán <i>Soll</i>) o un <b>abono</b> (H, <i>Haben</i>). En cada documento, cargos = abonos.</p>
+<table>
+<tr><th>Ejemplo: una venta de $116 con IVA</th><th>Cargo (S)</th><th>Abono (H)</th></tr>
+<tr><td>Clientes nacionales (nos deben)</td><td>116</td><td></td></tr>
+<tr><td>Ventas nacionales (el ingreso)</td><td></td><td>100</td></tr>
+<tr><td>IVA trasladado (impuesto que se debe al gobierno)</td><td></td><td>16</td></tr>
+</table>
+<p>Las cuentas se agrupan en <b>rubros</b>: efectivo, clientes, inventarios, activo fijo, pasivos, provisiones, ingresos, gastos…
+Nosotros creamos un <b>grupo de análisis</b> por cuenta (EFECTIVO, INGRESOS, GASTOS, CLIENTES…) que es el nivel al que el socio escribió sus reglas.</p>
+
+<h2>¿Qué es la devengación?</h2>
+<p>Es un principio de las NIIF (normas internacionales de información financiera): <b>los ingresos y gastos se registran cuando
+ocurren, no cuando se cobra o se paga</b>. Ejemplo: si vendo hoy y cobro en un mes, la venta se registra hoy contra el cliente;
+cuando cobre, el dinero entra contra el cliente, no contra ventas. Por eso "efectivo directo contra ingresos" es sospechoso:
+se saltó el paso del cliente.</p>
+
+<h2>El problema</h2>
+<div class="caja alerta"><b class="t">Situación actual</b>
+Auditoría revisa los asientos <b>con muestras</b> porque son demasiados. Una muestra puede dejar fuera justo los casos raros.
+Además, sus criterios (reglas) cambian de un periodo a otro.</div>
+<div class="caja clave"><b class="t">Lo que construimos</b>
+LedgerGraph revisa <b>el 100%</b> del universo, aplica las reglas del socio (editables sin programar), descubre patrones raros
+con un <b>grafo de cuentas</b>, ordena los documentos del más al menos sospechoso con una <b>explicación en números</b>, y todo se
+puede ver por <b>sociedad y país</b> para saber con quién escalar.</div>
+
+<h2>Los flujos que explicó el socio</h2>
+<div class="flujo"><div class="p">Orden de compra<br>(Ariba)</div><span>→</span><div class="p">FAR<br>facturas pendientes de aplicar</div><span>→</span><div class="p">Cuenta por pagar<br>(registro manual con factura)</div><span>→</span><div class="p">Pago a proveedor</div></div>
+<div class="flujo"><div class="p">Inversión en proceso<br>(proyecto)</div><span>→</span><div class="p">Solicitud de capitalización<br>(Power App)</div><span>→</span><div class="p">Registro por KFS</div><span>→</span><div class="p">Activo capitalizado<br>(se deprecia)</div></div>
+<p class="small">En los datos sintéticos no hay movimientos en cuentas FAR ni de inversiones en proceso; por eso esas dos reglas existen pero están inactivas (ver Clase 3).</p>
+
+<div class="caja clave"><b class="t">Lo que tienes que poder decir</b>
+"Auditoría hoy usa muestras. Nosotros revisamos el 100% de los 84,893 documentos, con sus reglas convertidas en datos editables,
+y le decimos al auditor qué revisar primero y por qué, por sociedad y país."</div>
+
+<!-- ============================== CLASE 2 ============================== -->
+<h1><span class="num">2</span>Los datos</h1>
+<h2>El Excel del socio</h2>
+<table>
+<tr><th>Hoja</th><th>Filas</th><th>Qué contiene</th></tr>
+<tr><td>Registros</td><td>200,000</td><td>Partidas del libro mayor, ene–sep 2026, 4 sociedades: 1505 y 1506 (México), 2105 (Colombia), 3105 (Guatemala).</td></tr>
+<tr><td>Cat_Cuentas</td><td>1,707</td><td>Cuentas con rubro y naturaleza. Solo 44 tienen movimientos.</td></tr>
+<tr><td>Cat_TiposDoc</td><td>14</td><td>Clases de documento (SA manual, RV factura de venta, KR factura de proveedor, DZ cobro, ZP pago…).</td></tr>
+<tr><td>Cat_Sociedades</td><td>50</td><td>Sociedad, país y moneda.</td></tr>
+<tr><td>Cat_Usuarios</td><td>50</td><td>Usuario, área, estatus (activo/baja), fecha de baja y tipo (Dialog = persona, Sistema = interfaz, Genérico).</td></tr>
+</table>
+<h3>Columnas clave de Registros</h3>
+<table>
+<tr><th>Columna</th><th>Significado</th></tr>
+<tr><td><span class="mono">txtCia</span></td><td>Sociedad</td></tr>
+<tr><td><span class="mono">txtDocNo</span></td><td>Número de documento (se repite entre sociedades: la llave es sociedad + año + número)</td></tr>
+<tr><td><span class="mono">txtAccNo</span></td><td>Cuenta contable</td></tr>
+<tr><td><span class="mono">txt_D/H</span></td><td>S = cargo, H = abono</td></tr>
+<tr><td><span class="mono">datGLdate / txtGLcreate</span></td><td>Fecha contable / fecha de creación (AAAAMMDD). La diferencia es el <b>rezago</b>.</td></tr>
+<tr><td><span class="mono">txtUserId</span></td><td>Usuario que registró</td></tr>
+<tr><td><span class="mono">varAmt / txtTC / valAmt_mxp</span></td><td>Importe en moneda original / tipo de cambio / importe en pesos</td></tr>
+<tr><td><span class="mono">txtTpAfec</span></td><td>M = captura manual, A = automática</td></tr>
+<tr><td><span class="mono">txtDocType / txtTrans</span></td><td>Clase de documento / transacción de SAP (FB01, MIGO, VF01…)</td></tr>
+</table>
+
+<h2>Calidad: ¿podemos confiar en los datos?</h2>
+<div class="caja analogia"><b class="t">Analogía</b>Antes de cocinar se lavan los ingredientes. Si un dato viene mal, todo lo que construyas encima estará mal.</div>
+<p>Corrimos <b>36 pruebas de calidad</b> y <span class="ok">todas pasan</span>: los 84,893 documentos cuadran, la conversión de moneda es exacta
+al medio centavo, no hay registros que apunten a cuentas o usuarios inexistentes, no hay duplicados y la numeración no tiene huecos.</p>
+<h3>Bitácora de inconsistencias (las importantes)</h3>
+<table>
+<tr><th>ID</th><th>Inconsistencia</th><th>Tratamiento</th></tr>
+<tr><td>INC-01</td><td>Fechas y números guardados como texto</td><td>Conversión explícita (RN-03)</td></tr>
+<tr><td>INC-02</td><td>El número de documento se repite entre sociedades (17,112 números)</td><td>Llave = sociedad-año-número (RN-01)</td></tr>
+<tr><td>INC-03</td><td>Tipo de cambio = 0 en 132,014 partidas en pesos</td><td>Se usa 1 (RN-05)</td></tr>
+<tr><td>INC-05</td><td>La clase "SA" dice manual pero 12,057 traen marca automática</td><td>Manual = <span class="mono">txtTpAfec='M'</span> (RN-04)</td></tr>
+<tr><td>INC-06</td><td>Interfaces registran en sociedades distintas a su catálogo</td><td>No se trata como riesgo para interfaces (RN-10)</td></tr>
+<tr><td>INC-07</td><td>204 documentos creados después del corte; 10 con fecha futura</td><td>Se marcan, no se borran</td></tr>
+<tr><td>INC-08</td><td>Rubros con variantes y espacios raros; dos vocabularios de naturaleza</td><td>Normalización y grupo de análisis (RN-07/08/09)</td></tr>
+<tr><td>INC-10</td><td>Sin movimientos en FAR ni inversiones en proceso</td><td>Reglas R6/R7 configuradas pero inactivas</td></tr>
+<tr><td>INC-11</td><td>No hay balanzas contables</td><td>Pendiente del socio</td></tr>
+<tr><td>INC-12</td><td>Depreciación acumulada y estimación de incobrables dentro de rubros de activo</td><td>Bandera "complementaria" (RN-13)</td></tr>
+<tr><td>INC-13</td><td>IVA trasladado clasificado como Pasivo</td><td>Bandera "IVA" para excluirlo en R4 (RN-13)</td></tr>
+</table>
+<div class="caja clave"><b class="t">Regla de oro (RN-11)</b>Nunca se elimina un registro. Los problemas se <b>marcan</b> con banderas.</div>
+
+<h2>La tabla acondicionada (1 fila por documento)</h2>
+<p>Una regla de devengación no se puede evaluar en una línea suelta; hay que ver qué cuentas aparecen <b>juntas</b>. Por eso la
+unidad de análisis es el <b>documento</b>. Atributos que calculamos:</p>
+<table>
+<tr><th>Atributo</th><th>Fórmula</th><th>Resultado</th></tr>
+<tr><td>Rezago</td><td>fecha de creación − fecha contable</td><td>114 docs > 30 días</td></tr>
+<tr><td>Manual en fin de semana</td><td>manual y fecha en sábado/domingo</td><td>394 docs</td></tr>
+<tr><td>Usuario dado de baja</td><td>creado después de la fecha de baja del usuario</td><td>26 docs (FTREJO)</td></tr>
+<tr><td>Usuario genérico</td><td>tipo de usuario = Genérico</td><td>15 docs (SAP_SOPORTE)</td></tr>
+<tr><td>Creado post corte</td><td>creado después del 30-sep-2026</td><td>204 docs</td></tr>
+<tr><td>Importe redondo</td><td>múltiplo de $1,000 y ≥ $10,000</td><td>27 docs</td></tr>
+<tr><td>Justo bajo umbral</td><td>entre 90% y 100% de $10k, $50k o $100k</td><td>Patrón de RMORALESC (≈ $49k)</td></tr>
+<tr><td>Combinación</td><td>cuentas + S/H ordenadas</td><td>161 combinaciones distintas</td></tr>
+</table>
+<img src="../img/f1_volumen_mensual_pais.png" style="width:88%"><div class="fig">Figura 1. Documentos y monto por mes y país.</div>
+
+<!-- ============================== CLASE 3 ============================== -->
+<h1><span class="num">3</span>Las reglas del socio</h1>
+<div class="caja analogia"><b class="t">Analogía</b>Una regla es una alarma: "estas dos cosas no deberían estar juntas en el mismo asiento". Si la alarma suena con cada venta normal, nadie le hace caso.</div>
+<h2>Las 5 reglas originales (no deben coexistir)</h2>
+<table>
+<tr><th>Regla</th><th>Lado A</th><th>Lado B</th><th>Riesgo</th></tr>
+<tr><td>R1</td><td>Efectivo</td><td>Ingresos</td><td>Ingresos duplicados o depósitos mal clasificados</td></tr>
+<tr><td>R2</td><td>Efectivo</td><td>Gastos</td><td>Falta de autorización</td></tr>
+<tr><td>R3</td><td>Clientes, Inventarios, Activo fijo</td><td>Gastos</td><td>Robos, mermas, ajustes no autorizados</td></tr>
+<tr><td>R4</td><td>Pasivos o Provisiones</td><td>Ingresos</td><td>Manipulación de resultados</td></tr>
+<tr><td>R5</td><td>Activos</td><td>Provisiones</td><td>Manipulación de los libros</td></tr>
+</table>
+<p>De las juntas salieron también reglas de <b>"deben coexistir"</b> (si hay A, debe haber B): <b>R8</b> venta ⇒ cliente,
+<b>R9</b> provisión de nómina ⇒ gasto de nómina, <b>R6</b> activo ⇒ inversión en proceso y <b>R7</b> cuenta por pagar ⇒ FAR (estas dos inactivas: no hay datos).</p>
+
+<h2>El gran hallazgo: las reglas literales hacen ruido</h2>
+<img src="../img/f1_reglas_literal_vs_ajustada.png" style="width:88%"><div class="fig">Figura 2. Documentos marcados por regla: literal vs con excepciones configurables (escala log).</div>
+<table>
+<tr><th>Regla</th><th>Literal</th><th>Con excepciones</th><th>¿Qué era el ruido?</th></tr>
+<tr><td>R1</td><td>547</td><td><b>116</b></td><td>431 intereses de inversiones registrados por la interfaz bancaria</td></tr>
+<tr><td>R2</td><td>3,194</td><td><b>156</b></td><td>3,038 comisiones bancarias de la interfaz</td></tr>
+<tr><td>R3</td><td>596</td><td><b>135</b></td><td>Depreciación automática (108), estimación de incobrables (36), conteo físico de inventario (317)</td></tr>
+<tr><td>R4</td><td><span class="no">17,917</span></td><td><b>58</b></td><td><b>El IVA trasladado está en "Pasivos": cada factura de venta violaba la regla</b></td></tr>
+<tr><td>R5</td><td>54</td><td><b>54</b></td><td>— (todos son casos reales a revisar)</td></tr>
+</table>
+<div class="caja clave"><b class="t">Por qué las reglas deben ser variables</b>
+El ruido se resolvió con <b>excepciones configurables</b> guardadas como datos, no con código especial. Auditoría puede quitarlas
+o agregar nuevas. En la demo: al quitar la exclusión del IVA en R4, la vista previa salta de 58 a 17,917 documentos sin guardar nada.</div>
+
+<h2>Cómo funciona el motor de reglas</h2>
+<pre>regla = { "tipo": "no_deben_coexistir",
+          "lado_a": {"grupo": ["PASIVOS","PROVISIONES"], "excluir_si": ["es_iva_trasladado"]},
+          "lado_b": {"grupo": ["INGRESOS"]},
+          "filtros": {"pais": [...], "monto_min": ..., "captura": "manual", ...},
+          "excepciones": [{"motivo": "...", "cuenta_presente": [...], "tipo_usuario": ["Sistema"]}] }
+
+Para cada documento:
+  1. ¿Tiene partidas del lado A?  ¿y del lado B?
+  2. no_deben_coexistir → viola si tiene A y B.   deben_coexistir → viola si tiene A y NO tiene B.
+  3. ¿Pasa los filtros? (país, sociedad, tipo de documento, usuario, monto, rezago…)
+  4. ¿Cumple TODOS los criterios de una excepción? → queda "explicado" (no cuenta).</pre>
+<p>El mismo motor existe en <b>Python</b>, en <b>SQL (Supabase)</b> y en <b>Databricks</b>, y los tres dan <b>exactamente</b> el mismo resultado
+(33 de 33 verificaciones). En Supabase, al editar una regla se guarda una nueva versión (quién y cuándo) y se recalcula en <b>~0.4 segundos</b>.</p>
+
+<h2>Reglas sugeridas y aprendizaje</h2>
+<ul>
+<li><b>Arista rara</b>: dos cuentas que casi nunca van juntas y ninguna regla cubre.</li>
+<li><b>Par de grupos nuevo</b>: dos grupos que se combinan poco y ninguna regla revisa.</li>
+<li><b>Patrón casi siempre cumplido</b>: "cuando aparece Ventas nacionales, casi siempre aparece IVA trasladado (99.4% de 14,421 documentos); 88 lo rompen" → propone una regla "deben coexistir" con esos 88 como evidencia.</li>
+<li><b>Aprendizaje del feedback</b>: si el auditor marca 3 documentos con la misma combinación como "esperados", se propone agregarla como excepción. Probado: R2 pasó de 156 a 142 excepciones al aceptar.</li>
+</ul>
+
+<!-- ============================== CLASE 4 ============================== -->
+<h1><span class="num">4</span>Grafos desde cero</h1>
+<div class="caja analogia"><b class="t">Analogía: una red social de cuentas</b>
+Cada cuenta es una persona. Dos cuentas son "amigas" si aparecen en el mismo asiento. Clientes y Ventas son mejores amigas
+(juntas miles de veces). Si "Caja general" aparece del brazo de "Ventas" sin pasar por "Clientes", es una amistad rara que vale la pena revisar.</div>
+<h2>Vocabulario</h2>
+<table>
+<tr><th>Término</th><th>Significado en LedgerGraph</th><th>Número</th></tr>
+<tr><td>Nodo</td><td>Una cuenta contable</td><td>44</td></tr>
+<tr><td>Arista</td><td>Dos cuentas aparecen en el mismo documento</td><td>150</td></tr>
+<tr><td>Peso</td><td>Cuántos documentos las juntan</td><td>de 1 a 13,000+</td></tr>
+<tr><td>Arista rara</td><td>Juntas en 10 documentos o menos</td><td>55</td></tr>
+<tr><td>PMI</td><td>Si aparecen juntas más (PMI &gt; 0) o menos (PMI &lt; 0) de lo esperado por azar</td><td>—</td></tr>
+<tr><td>Comunidad</td><td>Grupo de cuentas muy conectadas entre sí y poco con el resto</td><td>7</td></tr>
+<tr><td>Centralidad</td><td>Qué tan importante o "puente" es una cuenta (intermediación, PageRank)</td><td>Bancos, Clientes, Proveedores</td></tr>
+</table>
+<h2>Comunidades = ciclos contables</h2>
+<p>Los algoritmos <b>Louvain</b> y <b>Leiden</b> buscan la partición que maximiza la <b>modularidad</b>: qué tan conectados están los grupos por dentro
+comparado con lo que pasaría al azar. Leiden es una versión mejorada de Louvain (garantiza grupos conectados).</p>
+<img src="../img/f2_grafo_cuentas_comunidades.png" style="width:96%"><div class="fig">Figura 3. Grafo de cuentas: color = comunidad, línea roja punteada = arista rara.</div>
+<table>
+<tr><th>Comunidad encontrada</th><th>Cuentas principales</th></tr>
+<tr><td>Ventas y cobranza</td><td>Clientes, Ventas, IVA trasladado, bancos de cobranza</td></tr>
+<tr><td>Compras y pagos</td><td>Proveedores, IVA pendiente de acreditar, gastos, banco pagador, activo fijo comprado</td></tr>
+<tr><td>Inventarios y costo</td><td>Inventarios, costo de ventas, mercancía recibida (GR/IR), mermas</td></tr>
+<tr><td>Provisiones</td><td>Provisiones, acreedores diversos, sueldos</td></tr>
+<tr><td>Tesorería e intereses</td><td>Inversiones temporales, ingresos por intereses</td></tr>
+<tr><td>Depreciación</td><td>Depreciación del ejercicio y acumulada</td></tr>
+<tr><td>Incobrables</td><td>Gasto y estimación de incobrables</td></tr>
+</table>
+<div class="caja clave"><b class="t">Por qué esto es poderoso</b>
+El algoritmo <b>no sabe contabilidad</b> y aun así encontró los ciclos del negocio. Louvain y Leiden dan la misma partición (ARI = 1.0),
+estable entre semillas (modularidad 0.551). Un asiento normal vive en un ciclo: el <b>9%</b> del universo cruza ciclos, pero el <b>52%</b>
+de los casos sospechosos lo hace (5.7 veces más).</div>
+<h2>Otras vistas del grafo</h2>
+<ul>
+<li><b>Flujo dirigido</b> (cargo → abono): por dónde viaja el dinero.</li>
+<li><b>Bipartito usuario–cuenta</b>: con qué cuentas trabaja cada usuario. Con él calculamos la <b>distancia a pares</b>: qué tan distinto usa las cuentas un usuario respecto a su área (0 = igual, 1 = nada en común).</li>
+<li><b>Grafo heterogéneo</b> documento–cuenta–usuario–sociedad: el "subgrafo" que explica un documento en la app.</li>
+</ul>
+<img src="../img/f2_distancia_pares.png" style="width:80%"><div class="fig">Figura 4. Usuarios que más se alejan de sus pares (rojo = caso conocido).</div>
+
+<!-- ============================== CLASE 5 ============================== -->
+<h1><span class="num">5</span>Detección de anomalías y cómo se evalúa</h1>
+<h2>El reto: no hay etiquetas</h2>
+<p>Nadie nos dijo "estos asientos son fraude". Sin respuestas correctas, ¿cómo sabemos qué método es mejor?</p>
+<div class="caja analogia"><b class="t">Analogía: el detector de metales</b>
+Para probar un detector de metales, escondes monedas en la arena (sabes dónde están) y ves cuántas encuentra y cuánta basura
+levanta. Aquí <b>escondemos asientos anómalos</b> en copias del universo y medimos cuántos encuentra cada método.</div>
+<h2>Tres verdades de referencia</h2>
+<ol>
+<li><b>Anomalías inyectadas</b>: 7 tipos × 30 documentos, en 15 copias del universo: combinación prohibida, usuario fuera de su área, manual en fin de semana, usuario de baja, monto redondo atípico, rezago extremo y combinación nunca vista.</li>
+<li><b>Casos conocidos</b>: FTREJO, SAP_SOPORTE y RMORALESC ("dados") + 7 usuarios descubiertos en la exploración (219 documentos).</li>
+<li><b>Hits de las reglas del socio</b>, como referencia (no como verdad absoluta).</li>
+</ol>
+<div class="caja alerta"><b class="t">Contra el autoengaño (sobreajuste)</b>
+Con las copias 0–4 <b>ajustamos</b> (hiperparámetros, pesos). Con las 5–14 <b>solo reportamos</b>: ninguna decisión se toma ahí.
+Además probamos si el método encuentra un tipo de anomalía que el ajuste nunca vio (<i>leave-one-type-out</i>).</div>
+<h2>Las métricas, con un ejemplo</h2>
+<p>Imagina 1,000 documentos con 10 anomalías. El método ordena los documentos y el auditor revisa los primeros 20; ahí hay 8 anomalías.</p>
+<table>
+<tr><th>Métrica</th><th>En palabras</th><th>En el ejemplo</th></tr>
+<tr><td>Precision@20</td><td>De lo que revisé, ¿qué fracción eran anomalías?</td><td>8/20 = 0.40</td></tr>
+<tr><td>Recall@20</td><td>De todas las anomalías, ¿cuántas encontré?</td><td>8/10 = 0.80</td></tr>
+<tr><td>PR-AUC</td><td>Resume la curva precisión–recall en todos los cortes (1 = perfecto). Es la principal porque las anomalías son muy pocas (~0.25%).</td><td>—</td></tr>
+<tr><td>ROC-AUC</td><td>Probabilidad de que una anomalía quede arriba de un documento normal</td><td>—</td></tr>
+<tr><td>Docs para 90%</td><td>Cuántos documentos revisar para encontrar el 90% de las anomalías</td><td>—</td></tr>
+</table>
+<h2>Los 13 métodos</h2>
+<table>
+<tr><th>Método</th><th>Idea en una frase</th><th>PR-AUC</th><th>Explicable</th></tr>
+<tr><td><b>LedgerGraph (pesos ajustados)</b></td><td>Suma de "sorpresas" de cada evidencia (Clase 6)</td><td><b>0.36</b></td><td>5/5</td></tr>
+<tr><td>Autoencoder</td><td>Red neuronal que aprende lo normal; lo que reconstruye mal es raro</td><td>0.32</td><td>2/5</td></tr>
+<tr><td>Sorpresa en el grafo</td><td>Qué tan rara es la combinación, en general y para ese usuario</td><td>0.25</td><td>5/5</td></tr>
+<tr><td>Cruce de comunidades</td><td>Cuántos ciclos contables toca</td><td>0.23</td><td>4/5</td></tr>
+<tr><td>ECOD / HBOS</td><td>Qué tan en la cola está cada atributo</td><td>0.22 / 0.12</td><td>3/5</td></tr>
+<tr><td>Ensamble</td><td>Promedio de rangos de los 3 mejores</td><td>0.20</td><td>3/5</td></tr>
+<tr><td>LedgerGraph (pesos iguales)</td><td>Igual sin ajustar pesos</td><td>0.15</td><td>5/5</td></tr>
+<tr><td>Isolation Forest</td><td>Lo raro se aísla con pocos cortes al azar</td><td>0.15</td><td>2/5</td></tr>
+<tr><td>LOF</td><td>Lo raro está lejos de sus vecinos</td><td>0.08</td><td>2/5</td></tr>
+<tr><td>Reglas del socio (con excepciones)</td><td>Las 5 alarmas</td><td>0.05</td><td>5/5</td></tr>
+<tr><td>Node2Vec + IF</td><td>Vectores del grafo con caminatas aleatorias</td><td>0.02</td><td>1/5</td></tr>
+<tr><td>Reglas literales</td><td>Las 5 alarmas sin excepciones</td><td>0.01</td><td>5/5</td></tr>
+</table>
+<img src="../img/f3_heatmap_metodo_tipo.png" style="width:92%"><div class="fig">Figura 5. Qué encuentra cada método si el auditor revisa 500 documentos (recall por tipo).</div>
+<div class="caja clave"><b class="t">Lectura del mapa de calor</b>
+Ningún método encuentra todo. Las reglas atrapan las combinaciones prohibidas; LedgerGraph atrapa además baja, monto redondo y
+combinaciones nunca vistas; el autoencoder y LOF atrapan "usuario fuera de su área". Por eso combinamos reglas + grafo + una segunda opinión.</div>
+
+<!-- ============================== CLASE 6 ============================== -->
+<h1><span class="num">6</span>LedgerGraph: el método elegido</h1>
+<div class="caja analogia"><b class="t">Analogía: la sorpresa</b>
+Si te digo "hoy salió el sol", no te sorprende. Si te digo "hoy nevó en Monterrey en agosto", te sorprende mucho. Lo que le pasa a
+la mitad de los documentos aporta poca sorpresa; lo que le pasa a 1 de cada 1,000 aporta mucha.</div>
+<h2>La fórmula</h2>
+<pre>bits(evidencia) = −log₂( fracción de documentos igual o más extremos que este )
+     ejemplos:  le pasa a 1 de cada 2  → 1 bit      le pasa a 1 de cada 1,000 → ~10 bits
+
+score = Σ  peso × bits      (15 evidencias)</pre>
+<table>
+<tr><th>Evidencia</th><th>Peso</th><th>Evidencia</th><th>Peso</th></tr>
+<tr><td>Usuario dado de baja</td><td>3.0</td><td>Viola una regla del socio</td><td>0.5</td></tr>
+<tr><td>Combinación rara en el universo</td><td>3.0</td><td>Combinación rara para el usuario</td><td>0.5</td></tr>
+<tr><td>Importe redondo</td><td>3.0</td><td>Cuenta rara para el usuario</td><td>0.5</td></tr>
+<tr><td>Distancia a pares</td><td>1.0</td><td>Flujo cargo→abono raro</td><td>0.5</td></tr>
+<tr><td>Monto atípico para la combinación</td><td>1.0</td><td>Cruza ciclos contables</td><td>0.5</td></tr>
+<tr><td>Usuario genérico</td><td>1.0</td><td>Rezago, fin de semana, post corte, bajo umbral</td><td>0.5 c/u</td></tr>
+</table>
+<h3>Ejemplo real: un documento de FTREJO</h3>
+<p>Usuario dado de baja (35.0 puntos) + combinación rara (24.3) + se comporta distinto a su área (11.7) + monto atípico (5.9) →
+score 97.4, prioridad <b>alta</b>. Eso es exactamente lo que ve el auditor en la app.</p>
+<h2>Resultados</h2>
+<div class="kpis">
+<div class="kpi"><b>0.364</b><small>PR-AUC ± 0.042 (vs 0.052 reglas)</small></div>
+<div class="kpi"><b>3,394</b><small>docs para capturar 90% (4% del universo)</small></div>
+<div class="kpi"><b>100%</b><small>casos dados en top 500</small></div>
+<div class="kpi"><b>100%</b><small>de los 219 casos en top 1,000</small></div>
+</div>
+<img src="../img/f3_curva_esfuerzo.png" style="width:82%"><div class="fig">Figura 6. Documentos revisados vs % de anomalías capturadas. Muestreo aleatorio = línea punteada.</div>
+<h2>Decisiones de diseño</h2>
+<ul>
+<li><b>¿Por qué no el autoencoder si encuentra el 90% más rápido?</b> Porque no se le puede explicar al auditor. Lo usamos como <b>segunda opinión</b>.</li>
+<li><b>Peso mínimo 0.5</b> (ablación): si se permite 0, el ajuste "apaga" la regla del socio y 9 evidencias más; sube el PR-AUC a 0.546 pero pierde casos conocidos y explicabilidad. Auditoría pidió que sus reglas siempre cuenten.</li>
+<li><b>Prioridad</b>: alta = top 1% (850 docs), media = 1–5% (3,396), baja = resto.</li>
+</ul>
+<div class="caja alerta"><b class="t">Límites (hay que decirlos)</b>
+<ul>
+<li>Casi no detecta un asiento típico capturado por un usuario de otra área (recall 0.05); el autoencoder sí (0.88).</li>
+<li>"Manual en fin de semana" y "rezago extremo" ya existen 394 y 114 veces en el dato real sin etiqueta: la evaluación por inyección subestima a todos ahí.</li>
+<li>Si el ajuste no ve "monto redondo", su recall cae de 1.00 a 0.20.</li>
+<li>Datos sintéticos: los casos conocidos probablemente fueron "sembrados". Con datos reales hay que recalibrar con el feedback.</li>
+</ul></div>
+
+<!-- ============================== CLASE 7 ============================== -->
+<h1><span class="num">7</span>El modelo dimensional (Kimball)</h1>
+<div class="caja analogia"><b class="t">Analogía: el ticket del súper</b>
+La tabla de <b>hechos</b> es el ticket: qué pasó y cuánto. Las <b>dimensiones</b> son el contexto para analizarlo: cuándo, dónde, quién, qué.</div>
+<h2>Los 4 pasos de Kimball aplicados</h2>
+<ol>
+<li><b>Proceso de negocio</b>: registro de partidas de diario en SAP.</li>
+<li><b>Grano</b>: una fila = <b>una partida</b> (el nivel más detallado; todo lo demás se obtiene sumando).</li>
+<li><b>Dimensiones</b>: fecha (con dos roles: contable y creación), cuenta, sociedad, usuario, tipo de documento, transacción SAP. El documento es una <b>dimensión degenerada</b>.</li>
+<li><b>Hechos</b>: importe MXN, cargo, abono, importe en moneda original, unidades, rezago.</li>
+</ol>
+<div class="flujo"><div class="p">dim_fecha<br>(contable / creación)</div><div class="p">dim_cuenta</div><div class="p">dim_sociedad</div><span>→</span><div class="p" style="border-color:#d03b3b;background:#fdf4f4"><b>fact_registro_diario</b><br>200,000 partidas</div><span>←</span><div class="p">dim_usuario</div><div class="p">dim_tipo_documento</div><div class="p">dim_transaccion</div></div>
+<table>
+<tr><th>Tabla</th><th>Atributos principales</th></tr>
+<tr><td>fact_registro_diario</td><td>doc_id, num_linea, llaves a las 6 dimensiones, dh, importe_mxn, cargo_mxn, abono_mxn, importe_mo, tc_aplicado, unidades, captura_manual, rezago_dias</td></tr>
+<tr><td>dim_fecha</td><td>fecha_key (AAAAMMDD), año, trimestre, mes, nombre del mes, día de la semana, fin de semana, fin de mes</td></tr>
+<tr><td>dim_cuenta</td><td>cuenta, descripción, rubro, grupo de análisis, clase, naturaleza, es complementaria, es impuesto</td></tr>
+<tr><td>dim_sociedad</td><td>sociedad, nombre, país, moneda funcional</td></tr>
+<tr><td>dim_usuario</td><td>usuario, nombre, área, sociedad, tipo (persona/sistema/genérico), estatus, fecha de baja</td></tr>
+<tr><td>dim_tipo_documento</td><td>tipo, descripción, origen (manual/automático)</td></tr>
+<tr><td>dim_transaccion</td><td>transacción SAP, descripción, módulo</td></tr>
+</table>
+<p>Verificación: 200,000 hechos; cargos − abonos = $0.34 sobre todo el universo (redondeos de conversión de COP y GTQ; cada documento cuadra a ±$0.05).
+Diagrama completo en <span class="mono">docs/MODELO_DIMENSIONAL.md</span>.</p>
+
+<!-- ============================== CLASE 8 ============================== -->
+<h1><span class="num">8</span>La arquitectura</h1>
+<div class="flujo"><div class="p">Excel del socio</div><span>→</span><div class="p">Python<br>pipeline/ + notebooks</div><span>→</span><div class="p">Supabase (Postgres)<br>raw → limpio → dw + app</div><span>→</span><div class="p">App web<br>Next.js</div><span>→</span><div class="p">Auditor</div></div>
+<div class="flujo"><div class="p">Excel / tablas SAP</div><span>→</span><div class="p">Databricks<br>notebook autocontenido</div><span>→</span><div class="p">Tablas Delta + CSV</div><span>→</span><div class="p">Power BI / Excel</div></div>
+<table>
+<tr><th>Pieza</th><th>Tecnología</th><th>Qué hace</th></tr>
+<tr><td>Pipeline</td><td>Python 3.11, pandas, NetworkX, igraph/leidenalg, scikit-learn, PyOD, gensim</td><td>Limpieza, grafo, benchmark y score. Reutilizable: lo importan los notebooks.</td></tr>
+<tr><td>Notebooks</td><td>Jupyter (01 exploración, 02 grafo, 03 benchmark)</td><td>Corren de principio a fin con Run All; generan las cifras de <span class="mono">docs/generated</span>.</td></tr>
+<tr><td>Base de datos</td><td>Supabase (Postgres 17)</td><td>Capas raw → limpio → dw; motor de reglas en SQL; API de la app como funciones SQL; RLS en todo.</td></tr>
+<tr><td>App</td><td>Next.js 14, TypeScript, Tailwind, componentes shadcn/ui, Sigma.js, Recharts</td><td>8 pantallas. No tiene lógica propia: solo llama funciones SQL.</td></tr>
+<tr><td>Copiloto</td><td>Vercel AI SDK + Gemini</td><td>Cédula de auditoría y resumen del periodo, solo con datos del documento; verifica cada cifra.</td></tr>
+<tr><td>Databricks</td><td>Notebook autocontenido</td><td>Todo el flujo sin internet; resultados idénticos al pipeline.</td></tr>
+<tr><td>Pruebas</td><td>pytest</td><td>42 pruebas: limpieza, reglas, grafo, modelos, carga a Supabase.</td></tr>
+</table>
+<div class="caja clave"><b class="t">Confidencialidad</b>
+El Excel y cualquier archivo con datos a nivel registro viven en <span class="mono">data/</span> y <span class="mono">outputs/</span>, que están en
+<span class="mono">.gitignore</span>: nunca se suben a Git. Las llaves (Supabase, Gemini) solo viven en archivos <span class="mono">.env</span> locales.</div>
+<h2>El copiloto en 4 reglas</h2>
+<ol>
+<li>El modelo solo recibe un JSON con hechos del documento (no tiene acceso a la base).</li>
+<li>Formato fijo: qué pasó, por qué es atípico, riesgo, evidencia a solicitar, a quién escalar (sociedad y país), prioridad, limitaciones.</li>
+<li>Cada cifra del texto se compara contra los hechos; si alguna no aparece, la cédula lo advierte.</li>
+<li>Se guarda en Supabase con el "hash" de los datos: si no cambian, se reutiliza. Se exporta a Word y PDF.</li>
+</ol>
+
+<!-- ============================== CLASE 9 ============================== -->
+<h1><span class="num">9</span>Cómo usar la app</h1>
+<p>Arriba hay filtros globales (país, sociedad, periodo) y el selector de auditor (para registrar quién decide).</p>
+<table>
+<tr><th>Pantalla</th><th>Para qué sirve</th><th>Qué mostrar</th></tr>
+<tr><td><b>Resumen ejecutivo</b></td><td>KPIs del periodo, tendencia mensual y desglose por sociedad y país</td><td>856 documentos en excepción, $136.7 M en riesgo, 850 prioridad alta. Botón "Resumen ejecutivo del periodo" (copiloto).</td></tr>
+<tr><td><b>Explorador del grafo</b></td><td>Ver el libro mayor como red; clic en una cuenta o relación → documentos</td><td>Activar "Solo aristas raras" y hacer clic en una roja.</td></tr>
+<tr><td><b>Bandeja de excepciones</b></td><td>Lista priorizada con filtros por regla, prioridad y estado; exportar a Excel/CSV</td><td>Cada fila: score, reglas violadas y "por qué se marcó".</td></tr>
+<tr><td><b>Detalle de documento</b></td><td>Explicación en lenguaje claro con números, reglas, subgrafo, partidas, veredicto y cédula</td><td>Documento 1505-2026-110005068 (FTREJO).</td></tr>
+<tr><td><b>Constructor de reglas</b></td><td>Crear/editar reglas sin código con vista previa en vivo; historial de versiones</td><td>R4: quitar "sin IVA trasladado" → 58 a 17,917.</td></tr>
+<tr><td><b>Reglas sugeridas</b></td><td>Propuestas del sistema con evidencia; aceptar o rechazar (con motivo)</td><td>"Ventas sin IVA trasladado: 88 lo rompen".</td></tr>
+<tr><td><b>Riesgo por usuario</b></td><td>Perfil de cada usuario vs sus pares</td><td>RMORALESC usa caja y bancos mucho más que tesorería.</td></tr>
+<tr><td><b>Laboratorio de modelos</b></td><td>El benchmark completo y por qué elegimos LedgerGraph</td><td>Tabla de clasificación y mapa de calor.</td></tr>
+</table>
+<div class="caja"><b class="t">Flujo de trabajo del auditor</b>
+Resumen → Bandeja (prioridad alta, su sociedad) → Documento → leer "por qué es atípico" → generar cédula → marcar "esperada" o "a investigar"
+con comentario → escalar a la sociedad y país indicados.</div>
+
+<!-- ============================== CLASE 10 ============================== -->
+<h1><span class="num">10</span>Power BI paso a paso</h1>
+<h2>1. Cargar los datos</h2>
+<p><b>Opción A (Excel):</b> <span class="mono">LedgerGraph_PowerBI.xlsx</span> → Obtener datos → Excel → selecciona las hojas Documentos, Lineas, Cuentas, Usuarios, Sociedades, Tipos_doc.<br>
+<b>Opción B (Supabase en vivo):</b> Obtener datos → PostgreSQL → servidor del Session pooler (puerto 5432), base <span class="mono">postgres</span> → tablas <span class="mono">dw.*</span>.</p>
+<h2>2. Relaciones (Vista de modelo, uno a varios)</h2>
+<table><tr><th>Desde (1)</th><th>Hacia (*)</th><th>Columna</th></tr>
+<tr><td>Sociedades</td><td>Documentos</td><td>sociedad</td></tr><tr><td>Usuarios</td><td>Documentos</td><td>usuario</td></tr>
+<tr><td>Tipos_doc</td><td>Documentos</td><td>tipo_doc</td></tr><tr><td>Documentos</td><td>Lineas</td><td>doc_id</td></tr>
+<tr><td>Cuentas</td><td>Lineas</td><td>cuenta</td></tr></table>
+<h2>3. Medidas DAX</h2>
+<pre>Documentos = COUNTROWS(Documentos)
+Monto MXN = SUM(Documentos[monto_mxn])
+Prioridad alta = CALCULATE([Documentos], Documentos[prioridad] = "alta")
+% Prioridad alta = DIVIDE([Prioridad alta], [Documentos])
+Monto en riesgo = CALCULATE([Monto MXN], Documentos[prioridad] = "alta")
+Manual fin de semana = CALCULATE([Documentos], Documentos[captura_manual_fin_semana] = TRUE())
+Usuario dado de baja = CALCULATE([Documentos], Documentos[usuario_baja_a_fecha] = TRUE())
+Usuario genérico = CALCULATE([Documentos], Documentos[usuario_generico] = TRUE())
+Creado post corte = CALCULATE([Documentos], Documentos[creado_post_corte] = TRUE())
+Rezago promedio (días) = AVERAGE(Documentos[rezago_dias])
+Rezago > 30 días = CALCULATE([Documentos], Documentos[rezago_extremo] = TRUE())</pre>
+<h2>4. Páginas</h2>
+<ol>
+<li><b>Resumen</b>: tarjetas (Documentos, Monto, Prioridad alta, Monto en riesgo, Cobertura 100%), columnas de prioridad alta por mes, barras por sociedad coloreadas por país, segmentadores País/Sociedad/Mes.</li>
+<li><b>Señales de control</b>: matriz sociedad × señales; top 10 usuarios por prioridad alta.</li>
+<li><b>Reglas del socio</b>: tabla literal vs con excepciones (R4: 17,917 → 58) con un cuadro de texto que lo explique.</li>
+<li><b>Detalle</b>: tabla de documentos de prioridad alta ordenada por score, con drill-through desde las otras páginas.</li>
+</ol>
+<h2>5. Colores y cifras de control</h2>
+<p>México #2A78D6 · Colombia #EB6834 · Guatemala #1BAF7A · alta #D03B3B · media #FAB219.</p>
+<p><b>Para validar:</b> 84,893 documentos · $5,087.5 M · 850 prioridad alta · 3,396 media · 394 manuales en fin de semana · 26 de usuario de baja · 15 de usuario genérico · 204 post corte · 114 con rezago &gt; 30 días.</p>
+
+<!-- ============================== CLASE 11 ============================== -->
+<h1><span class="num">11</span>Resultados, recomendaciones y límites</h1>
+<h2>Cinco hallazgos</h2>
+<ol>
+<li><b>Los datos son confiables</b> y el universo completo cabe: 36/36 pruebas de calidad.</li>
+<li><b>Las reglas literales hacen ruido</b>: R4 marcaba el 21% del universo por el IVA; con excepciones configurables quedan 58 casos.</li>
+<li><b>El grafo descubre los ciclos contables solo</b>; los casos sospechosos cruzan ciclos 5.7 veces más.</li>
+<li><b>Diez usuarios concentran los patrones</b>: FTREJO (siguió registrando tras su baja), SAP_SOPORTE (usuario genérico), RMORALESC (montos redondos o justo debajo de $50,000 en tesorería), CAGUILAR (activos contra provisiones), GSALINAS (provisiones contra ingresos) y cinco usuarios de inventarios (bajas manuales contra gasto).</li>
+<li><b>LedgerGraph encuentra 7 veces más</b> que las reglas solas (PR-AUC 0.36 vs 0.05) y captura el 90% revisando 4% del universo.</li>
+</ol>
+<img src="../img/f2_flujo_grupos.png" style="width:70%"><div class="fig">Figura 7. Flujo del dinero entre grupos de cuentas (cargo ← abono).</div>
+<h2>Recomendaciones para FEMSA</h2>
+<ol>
+<li>Adoptar las reglas como <b>datos con excepciones documentadas</b> y revisarlas cada periodo.</li>
+<li>Revisar primero la <b>prioridad alta</b> (1%) y usar la segunda opinión del autoencoder.</li>
+<li><b>Control de accesos</b>: revocar usuarios dados de baja y no permitir usuarios genéricos en capturas manuales.</li>
+<li>Investigar <b>montos justo debajo de umbrales de autorización</b> en tesorería.</li>
+<li>Entregar <b>balanzas</b> (para conciliar integridad) y movimientos de <b>FAR e inversiones en proceso</b> (activar R6 y R7).</li>
+<li>Con datos reales, <b>recalibrar los pesos</b> con el feedback de Auditoría.</li>
+</ol>
+<div class="caja alerta"><b class="t">Límites</b>Datos sintéticos · verdad de referencia construida · sin balanzas · sin FAR ni inversiones en proceso · copiloto pendiente de probar con la llave de Gemini.</div>
+
+<!-- ============================== CLASE 12 ============================== -->
+<h1><span class="num">12</span>Cómo presentarlo y defenderlo</h1>
+<h2>Guion (8–10 minutos)</h2>
+<table>
+<tr><th>Min</th><th>Pantalla</th><th>Mensaje</th></tr>
+<tr><td>0:00</td><td>—</td><td>"Hoy se revisa con muestras; nosotros revisamos el 100% y decimos qué mirar primero y por qué."</td></tr>
+<tr><td>0:45</td><td>Resumen</td><td>Cobertura 100%, 856 excepciones, $136.7 M en riesgo, desglose por sociedad y país.</td></tr>
+<tr><td>2:00</td><td>Constructor de reglas</td><td><b>Wow</b>: quitar la exclusión del IVA en R4 → 58 a 17,917 en vivo. "Por eso las reglas deben ser variables."</td></tr>
+<tr><td>3:15</td><td>Grafo</td><td><b>Wow</b>: el algoritmo encontró los ciclos contables solo; clic en una arista roja.</td></tr>
+<tr><td>4:30</td><td>Documento de FTREJO</td><td><b>Wow</b>: explicación con números (usuario de baja, combinación rara, fin de semana, 67 días de rezago).</td></tr>
+<tr><td>5:45</td><td>Mismo documento</td><td>Veredicto con comentario; el sistema aprende del feedback; cédula del copiloto.</td></tr>
+<tr><td>6:45</td><td>Sugeridas</td><td>El sistema propone reglas con evidencia; aceptar una.</td></tr>
+<tr><td>7:30</td><td>Laboratorio</td><td>"Probamos 13 métodos; elegimos el explicable con mejor resultado"; mencionar el límite.</td></tr>
+<tr><td>8:30</td><td>Cierre</td><td>Databricks, Supabase, Power BI, Excel. Próximos pasos: datos reales, balanzas, FAR.</td></tr>
+</table>
+<h2>Preguntas difíciles</h2>
+<table>
+<tr><th>Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Por qué no un modelo supervisado?</td><td>No hay etiquetas reales de fraude. Construimos una verdad de referencia y separamos ajuste de reporte.</td></tr>
+<tr><td>¿No es trampa evaluar con anomalías inventadas?</td><td>Por eso 15 semillas, ajuste ≠ reporte, leave-one-type-out y casos conocidos independientes; y lo declaramos como límite.</td></tr>
+<tr><td>¿Qué pasa si cambian las reglas?</td><td>Son datos: se editan en la app o en la tabla <span class="mono">lg_reglas</span> de Databricks y se recalculan en menos de un segundo.</td></tr>
+<tr><td>¿Por qué no el autoencoder?</td><td>No es explicable para el auditor; lo usamos como segunda opinión.</td></tr>
+<tr><td>¿El LLM puede inventar?</td><td>Solo recibe hechos y cada cifra se verifica; si algo no cuadra, la cédula lo marca.</td></tr>
+<tr><td>¿Funciona con datos reales?</td><td>El formato es el de SAP; falta conectar la extracción real y recalibrar con feedback.</td></tr>
+<tr><td>¿Qué es exactamente una "excepción"?</td><td>Un documento que la regla o el score marcan para revisar. No es un error ni prueba de fraude.</td></tr>
+<tr><td>¿Cómo se escala?</td><td>Cada excepción trae su sociedad y país; ahí está el responsable.</td></tr>
+</table>
+<div class="caja clave"><b class="t">Tres frases para memorizar</b>
+"Una excepción no es un error: es un caso que Auditoría debe indagar." ·
+"Las reglas son de Auditoría: se cambian sin programar." ·
+"Preferimos un método un poco menos preciso pero que el auditor pueda explicar."</div>
+
+<!-- ============================== CLASE 13 ============================== -->
+<h1><span class="num">13</span>Manual práctico</h1>
+<h2>Cómo correr todo</h2>
+<pre># Python (desde reto-financiero-femsa/)
+py -3.11 -m venv .venv  ;  .venv\Scripts\activate  ;  pip install -r requirements.txt
+# copiar el Excel a data\raw\AnalisisDeRegistros_Datos.xlsx
+pytest -q                                   # 42 pruebas
+jupyter nbconvert --to notebook --execute notebooks/01_exploracion.ipynb --output-dir outputs/notebooks
+python -m pipeline.benchmark                # ~13 min, congela los pesos del score
+python -m pipeline.load_supabase            # despliega todo en Supabase (~3 min) y verifica SQL vs Python
+
+# App (desde web/)
+npm install  ;  copy .env.local.example .env.local   # SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY
+npm run dev                                 # http://localhost:3000
+
+# Databricks: importar databricks/ledgergraph_pipeline.ipynb, subir el Excel a un Volume y Run all (docs/DATABRICKS.md)</pre>
+<h2>Mapa del repositorio</h2>
+<table>
+<tr><th>Carpeta</th><th>Contenido</th></tr>
+<tr><td><span class="mono">pipeline/</span></td><td>Código Python: ingest, clean, features, quality, rules_engine, graph, doc_features, inject, models, metrics, benchmark, scoring, suggest, load_supabase</td></tr>
+<tr><td><span class="mono">pipeline/reglas/</span></td><td>Reglas del socio en JSON (literales y con excepciones)</td></tr>
+<tr><td><span class="mono">notebooks/</span></td><td>01 exploración, 02 grafo, 03 benchmark</td></tr>
+<tr><td><span class="mono">sql/</span></td><td>01 raw · 02 limpio · 03 vistas · 04 dimensional · 05 tablas app · 06 motor de reglas · 07 seguridad · 08–10 API de la app</td></tr>
+<tr><td><span class="mono">web/</span></td><td>App Next.js</td></tr>
+<tr><td><span class="mono">databricks/</span></td><td>Notebook autocontenido (.py y .ipynb)</td></tr>
+<tr><td><span class="mono">docs/</span></td><td>Metodología, resultados, modelo, Power BI, guion, Databricks, progreso, gráficas y tablas generadas</td></tr>
+<tr><td><span class="mono">tests/</span></td><td>Pruebas pytest</td></tr>
+</table>
+<h2>Requisitos escolares → dónde están</h2>
+<table>
+<tr><th>Requisito</th><th>Dónde</th></tr>
+<tr><td>Etapa 2: exploración, metadata, inconsistencias, reglas de negocio</td><td>notebooks/01, docs/generated/fase1_perfil_columnas.md y fase1_bitacora_inconsistencias.md</td></tr>
+<tr><td>Etapa 2: preguntas, métricas, indicadores, atributos y fórmulas</td><td>docs/generated/fase1_diccionario_atributos.md, RESULTADOS.md</td></tr>
+<tr><td>Etapa 2: correcciones en SQL</td><td>sql/02_limpio.sql y 03_vistas_derivadas.sql</td></tr>
+<tr><td>Etapa 3: modelo dimensional Kimball con diagrama</td><td>docs/MODELO_DIMENSIONAL.md, sql/04_dimensional.sql, Clase 7</td></tr>
+<tr><td>Evidencia 2: análisis, hallazgos con gráficas, propuestas</td><td>docs/RESULTADOS.md, docs/img/, Clase 11</td></tr>
+<tr><td>Anexos: scripts SQL comentados</td><td>carpeta sql/</td></tr>
+<tr><td>Dashboard</td><td>App web + Power BI (Clase 10)</td></tr>
+<tr><td>COE: notebook para Databricks, diagrama del proceso, exportación</td><td>databricks/, docs/DIAGRAMA_PROCESO.md, botón Excel/CSV</td></tr>
+</table>
+<h2>Glosario rápido</h2>
+<table>
+<tr><th>Término</th><th>Definición</th></tr>
+<tr><td>Asiento / documento</td><td>Registro contable completo; cargos = abonos</td></tr>
+<tr><td>Partida</td><td>Línea de un asiento</td></tr>
+<tr><td>Cargo / abono (S/H)</td><td>Los dos lados de la partida doble</td></tr>
+<tr><td>Devengación</td><td>Registrar ingresos y gastos cuando ocurren</td></tr>
+<tr><td>FAR</td><td>Facturas pendientes de aplicar (paso previo a la cuenta por pagar)</td></tr>
+<tr><td>Rezago</td><td>Días entre la fecha contable y la fecha de creación</td></tr>
+<tr><td>Excepción</td><td>Documento marcado para revisar; no es un error</td></tr>
+<tr><td>Excepción configurable</td><td>Caso normal que la regla no debe contar (p. ej. IVA en R4)</td></tr>
+<tr><td>Grafo / nodo / arista</td><td>Red / cuenta / relación entre dos cuentas</td></tr>
+<tr><td>Comunidad</td><td>Grupo de cuentas muy conectadas = ciclo contable</td></tr>
+<tr><td>Modularidad</td><td>Qué tan buena es una división en comunidades</td></tr>
+<tr><td>PR-AUC</td><td>Calidad global de un ranking cuando hay pocas anomalías</td></tr>
+<tr><td>Sobreajuste</td><td>Que un modelo memorice tus datos de prueba en vez de generalizar</td></tr>
+<tr><td>Bit de sorpresa</td><td>−log₂(probabilidad): mide qué tan raro es algo</td></tr>
+<tr><td>Kimball / grano</td><td>Método de modelo dimensional / nivel de detalle de la tabla de hechos</td></tr>
+<tr><td>RLS</td><td>Seguridad a nivel de fila en Postgres</td></tr>
+<tr><td>Delta</td><td>Formato de tablas de Databricks con historial</td></tr>
+</table>
+</body>
+</html>
