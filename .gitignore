@@ -13,3 +13,11 @@ data/processed/*
 .env
 *.db
 node_modules/
+
+# FEMSA: datos del socio y salidas (NDA)
+femsa/data/
+femsa/outputs/
+*.parquet
+*.csv
+.env.local
+.pytest_cache/
