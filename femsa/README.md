@@ -2,7 +2,7 @@
 
 Víctor Manuel Castillo Gómez, A00841428. Soporte analítico para la toma de decisiones, Gpo 303, Equipo 5. Tec de Monterrey.
 
-Esta carpeta reúne mi parte del proyecto Argus Audit: la limpieza y transformación del Excel del socio, las pruebas de calidad y el modelo dimensional. El resto de la solución (grafo, score, página web y tablero) es trabajo del equipo y vive en su repositorio privado.
+Esta carpeta reúne mi parte del proyecto Argus Audit: la limpieza y transformación del Excel del socio, las pruebas de calidad y el modelo dimensional. El paquete pipeline incluye también los módulos del resto del equipo (grafo, score y reglas); mi parte son clean.py, quality.py, el notebook 01_exploracion y el modelo dimensional. La página web y el tablero de Power BI son del equipo.
 
 > Confidencialidad: el Excel del socio y cualquier archivo con datos a nivel registro no se suben a Git (ver .gitignore).
 
@@ -36,3 +36,4 @@ Esta carpeta reúne mi parte del proyecto Argus Audit: la limpieza y transformac
 
 - Página Argus Audit: https://femsa-web.vercel.app/
 - Reporte final: Evidencia 2 (entregado en Canvas)
+
